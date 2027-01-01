@@ -1,0 +1,15 @@
+@import "tailwindcss";
+:root{color-scheme:dark}
+body{min-height:100dvh;background:linear-gradient(#0a2a5e,#03122e) fixed;color:#fff;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+.muted{color:#9db7e0}
+.card,.banner{border-radius:24px;padding:18px;margin-bottom:16px;background:#ffffff14;border:1px solid #ffffff26}
+.banner{background:#0071e3;font-weight:700;font-size:1.2rem;animation:in .3s ease-out}
+.pill{border-radius:99px;background:#ffffff1f;padding:8px 14px;font-weight:600}
+.points{background:#fff;color:#0a2a5e;border-radius:14px;min-width:64px;padding:8px}
+.btn,.btn2{min-height:52px;border-radius:16px;font-weight:600;padding:12px;text-align:center;transition:transform .1s ease-out}
+.btn{display:block;width:100%;background:#0071e3}.btn2{background:#ffffff1f}.btn2[aria-pressed=true]{background:#0071e3}
+.btn:active,.btn2:active{transform:scale(.97)}
+.field{display:block;width:100%;margin-top:6px;padding:14px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff40}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.banner{animation:none}.btn,.btn2{transition:none}}
+@media (prefers-contrast:more){.card{background:#03122e;border-color:#fff}}
