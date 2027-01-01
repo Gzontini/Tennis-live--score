@@ -1,17 +1,44 @@
-// Tennis Math non offre (per quanto verificato) dati strutturati: la pagina si carica via JavaScript.
-// Qui si valida il link e si sceglie cosa mostrare. Un'eventuale API ufficiale va aggiunta in questo file.
 export const HOST = "prod.server.sevencourts.com";
+
 export function parseTennisMathUrl(raw: string): URL | null {
   try {
     const u = new URL(raw.trim());
-    return u.protocol === "https:" && u.hostname === HOST && !u.port && !u.username && u.pathname.startsWith("/tableau/") ? u : null;
-  } catch { return null; }
+    return u.protocol === "https:" &&
+      u.hostname === HOST &&
+      !u.port &&
+      !u.username &&
+      !u.password &&
+      /^\/tableau\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)
+      ? u
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 export type TennisMatchData = {
-  players: [string, string]; sets: [number, number][]; games: [number, number]; points: [string, string];
-  server: 0 | 1 | null; lastPoints: { label: string; score: string }[];
+  players: [string, string];
+  sets: [number, number][];
+  points: [string, string];
+  server: 0 | 1 | null;
+  lastPoints: { label: string; score: string }[];
 };
-// Restituisce null finché non esiste un accesso autorizzato ai dati: il sito mostra allora il tabellone originale.
-// Nomi, punteggio, battitore, ultimi punti e correzioni vanno letti qui.
-export async function readMatch(_url: URL): Promise<TennisMatchData | null> { return null; }
+
+export async function readMatch(url: URL): Promise<TennisMatchData | null> {
+  try {
+    const response = await fetch(
+      `/api/tennis-math?url=${encodeURIComponent(url.href)}`,
+      { cache: "no-store" }
+    );
+    if (!response.ok) return null;
+    const data = (await response.json()) as TennisMatchData;
+    if (
+      !Array.isArray(data.players) ||
+      !Array.isArray(data.sets) ||
+      !Array.isArray(data.points)
+    ) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
